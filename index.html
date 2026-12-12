@@ -1,1 +1,154 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolNova - 18+ Free Online Tools, Calculators & Converters</title>
+  <meta name="description" content="Free, fast, and privacy-focused online tools. Compress images, resize photos, generate QR codes, calculate loans, BMI, age, convert units, and more." />
+  <meta name="robots" content="index, follow" />
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-wrap { max-width: 1180px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 1.55rem; font-weight: 800; color: var(--primary); text-decoration: none; cursor: pointer; }
+    .logo span { color: var(--text); }
+    nav a { margin-left: 18px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem; cursor: pointer; }
+    nav a:hover { color: var(--primary); }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; text-align: center; padding: 50px 20px; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    .hero p { max-width: 680px; margin: 0 auto 22px; color: #dbeafe; font-size: 1.05rem; }
+    .search-box { max-width: 540px; margin: auto; }
+    .search-box input { width: 100%; padding: 14px 18px; border-radius: 10px; border: none; font-size: 1rem; outline: none; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .cat-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .cat-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 7px 15px; border-radius: 20px; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: 0.2s; }
+    .cat-btn.active, .cat-btn:hover { background: #fff; color: var(--primary); }
+    .container { max-width: 1180px; margin: 36px auto; padding: 0 20px; }
+    .section-title { font-size: 1.45rem; margin-bottom: 18px; color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: 0.2s; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 20px rgba(37,99,235,0.08); }
+    .card-icon { font-size: 1.9rem; margin-bottom: 8px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .badge { display: inline-block; background: #eff6ff; color: var(--primary); font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; width: fit-content; }
+
+    /* Active Tool Workspace */
+    .tool-workspace { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 36px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+    .back-btn { background: #f1f5f9; border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 18px; display: inline-block; }
+    .back-btn:hover { background: #e2e8f0; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.95rem; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="color"], textarea, select {
+      width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 11px 18px; border-radius: 8px; font-size: 0.96rem; font-weight: 600; cursor: pointer; margin-top: 14px; margin-right: 8px; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--accent); }
+    .btn-gray { background: #475569; }
+    .result-panel { margin-top: 18px; padding: 16px; background: #f1f5f9; border-radius: 10px; border-left: 4px solid var(--primary); word-break: break-word; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 12px; margin-top: 14px; }
+    .stat-box { background: #fff; padding: 12px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+    .stat-box strong { display: block; font-size: 1.35rem; color: var(--primary); }
+
+    /* Request a Tool Box */
+    .request-section { background: linear-gradient(135deg, #eff6ff, #f8fafc); border: 1px solid #bfdbfe; border-radius: 14px; padding: 30px; margin-top: 44px; }
+    .request-section h2 { font-size: 1.45rem; color: #1e3a8a; margin-bottom: 8px; }
+    .request-section p { color: var(--muted); margin-bottom: 18px; font-size: 0.96rem; }
+
+    /* SEO & Informational Content */
+    .seo-article { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px; margin-top: 36px; }
+    .seo-article h2 { font-size: 1.4rem; margin: 20px 0 10px; color: var(--text); }
+    .seo-article h2:first-child { margin-top: 0; }
+    .seo-article p, .seo-article li { color: var(--muted); margin-bottom: 10px; font-size: 0.97rem; }
+    .seo-article ul { padding-left: 20px; margin-bottom: 14px; }
+
+    .page-view { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px; margin: 30px auto; }
+    footer { background: #0f172a; color: #cbd5e1; padding: 36px 20px; margin-top: 60px; }
+    .footer-wrap { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: #94a3b8; text-decoration: none; margin-right: 16px; font-size: 0.92rem; cursor: pointer; }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="logo" onclick="showHome()">Tool<span>Nova</span></a>
+    <nav>
+      <a onclick="showHome()">All Tools</a>
+      <a onclick="scrollToRequest()">Request a Tool</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('privacy')">Privacy Policy</a>
+      <a onclick="showPage('terms')">Terms</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="heroSection">
+  <h1>18+ Free Online Tools for Everyday Tasks</h1>
+  <p>Fast, accurate, and privacy-first web utilities running 100% in your browser. No sign-ups, no server uploads, completely free.</p>
+  <div class="search-box">
+    <input type="text" id="toolSearch" placeholder="Search tools (e.g., Image, PDF, QR, Loan, BMI, Case, JSON, YouTube)..." onkeyup="filterTools()" />
+  </div>
+  <div class="cat-bar">
+    <button class="cat-btn active" onclick="filterCat('all', this)">All Tools (18)</button>
+    <button class="cat-btn" onclick="filterCat('image', this)">Image & Media</button>
+    <button class="cat-btn" onclick="filterCat('finance', this)">Finance & Math</button>
+    <button class="cat-btn" onclick="filterCat('text', this)">Text & Writing</button>
+    <button class="cat-btn" onclick="filterCat('dev', this)">Dev & Utilities</button>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Active Tool Workspace -->
+  <div id="toolWorkspace" class="tool-workspace">
+    <button class="back-btn" onclick="showHome()">← Back to All Tools</button>
+    <div id="activeToolContent"></div>
+  </div>
+
+  <!-- Home Tools Grid -->
+  <div id="homeGridSection">
+    <h2 class="section-title">Explore All Web Utilities</h2>
+    <div class="grid" id="toolsGrid">
+
+      <!-- 1 -->
+      <div class="card" data-cat="image" data-name="image compressor reduce photo size kb mb" onclick="openTool('image')">
+        <div><div class="card-icon">🖼️</div><h3>Image Compressor</h3><p>Compress JPG, PNG, and WebP images locally without losing visible quality.</p></div>
+        <span class="badge">Image & Media</span>
+      </div>
+
+      <!-- 2 -->
+      <div class="card" data-cat="image" data-name="image resizer width height pixels scale" onclick="openTool('resizer')">
+        <div><div class="card-icon">📐</div><h3>Image Resizer</h3><p>Resize any photo to exact pixel dimensions and download instantly.</p></div>
+        <span class="badge">Image & Media</span>
+      </div>
+
+      <!-- 3 -->
+      <div class="card" data-cat="image" data-name="youtube thumbnail downloader hd cover image" onclick="openTool('yt')">
+        <div><div class="card-icon">📺</div><h3>YouTube Thumbnail Downloader</h3><p>Extract and download HD thumbnails from any YouTube video link.</p></div>
+        <span class="badge">Image & Media</span>
+      </div>
+
+      <!-- 4 -->
+      <div class="card" data-cat="dev" data-name="qr code generator link url wifi barcode" onclick="openTool('qr')">
+        <div><div class="card-icon">🔳</div><h3>QR Code Generator</h3><p>Create high-resolution downloadable QR codes for links, text, or Wi-Fi.</p></div>
+        <span class="badge">Dev & Utilities</span>
+      </div>
+
+      <!-- 5 -->
+      <div class="card" data-cat="finance" data-name="loan emi mortgage interest calculator finance" onclick="openTool('loan')">
